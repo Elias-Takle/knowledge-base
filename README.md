@@ -47,7 +47,41 @@ Week 1 covers schema design and raw SQL. Later weeks add Django and a REST API.
 - `document_tags` uses a composite primary key (document_id, tag_id) so the same tag can't be added to a document twice.
 - Passwords are stored as hashes, never as plain text.
 ## Running the SQL files
-(Coming in Tasks 3-5)
+
+Run all commands from the project root, with PostgreSQL running.
+
+### 1. Create the tables
+```bash
+psql -U postgres -d knowledge_base -f database/schema.sql
+```
+
+This drops and recreates all 5 tables, so it is safe to re-run.
+
+### Schema summary
+| Table | Key constraints |
+|---|---|
+| users | UNIQUE username and email; CHECK on role, username length, email format |
+| categories | UNIQUE name; CHECK name is not blank |
+| tags | UNIQUE name; CHECK name is not blank |
+| documents | FK to users and categories (ON DELETE RESTRICT); CHECK on status, title, and dates |
+| document_tags | Composite PK (document_id, tag_id); FKs with ON DELETE CASCADE |
+
+(seed.sql and queries.sql instructions are coming in Tasks 4 and 5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Index Analysis
 (Coming in Task 6)
