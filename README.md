@@ -65,8 +65,24 @@ This drops and recreates all 5 tables, so it is safe to re-run.
 | tags | UNIQUE name; CHECK name is not blank |
 | documents | FK to users and categories (ON DELETE RESTRICT); CHECK on status, title, and dates |
 | document_tags | Composite PK (document_id, tag_id); FKs with ON DELETE CASCADE |
+### 2. Insert sample data
+```bash
+psql -U postgres -d knowledge_base -f database/seed.sql
+```
 
-(seed.sql and queries.sql instructions are coming in Tasks 4 and 5)
+This empties the tables and inserts realistic sample data. It is safe to re-run.
+
+| Table | Rows |
+|---|---|
+| users | 5 (1 admin, 3 editors, 1 viewer) |
+| categories | 5 |
+| tags | 10 |
+| documents | 20 (15 published, 3 draft, 1 archived) |
+| document_tags | 47 |
+
+Run schema.sql first, then seed.sql.
+
+(queries.sql instructions are coming in Task 5)
 
 
 
